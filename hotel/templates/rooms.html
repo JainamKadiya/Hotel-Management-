@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="py-5 bg-dark text-white border-bottom border-gold">
+    <div class="container text-center py-4">
+        <h1 class="font-luxury display-4 text-gold">Our Luxury Accommodation</h1>
+        <p class="lead">Select from our range of meticulously designed premium spaces.</p>
+    </div>
+</div>
+
+<div class="container py-5">
+    <div class="row g-4">
+        <!-- Sidebar Filter Form -->
+        <div class="col-lg-3">
+            <div class="glass-panel p-4 sticky-top" style="top: 100px; z-index: 10;">
+                <h4 class="font-luxury mb-4 text-gold"><i class="bi bi-funnel me-2"></i>Filter Rooms</h4>
+                <form id="room-filter-form">
+                    <!-- Search query -->
+                    <div class="mb-3">
+                        <label class="form-label text-muted small">Search Name</label>
+                        <input type="text" name="search" class="form-control bg-transparent text-dark border-secondary" placeholder="Search room...">
+                    </div>
+                    
+                    <!-- Category select -->
+                    <div class="mb-3">
+                        <label class="form-label text-muted small">Room Category</label>
+                        <select name="category" class="form-select bg-transparent text-dark border-secondary">
+                            <option value="">All Categories</option>
+                            {% for cat in categories %}
+                                <option value="{{ cat.slug }}" {% if current_category == cat.slug %}selected{% endif %}>{{ cat.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <!-- Price Filter -->
+                    <div class="mb-3">
+                        <label class="form-label text-muted small">Price Limit (Max)</label>
+                        <input type="number" name="max_price" class="form-control bg-transparent text-dark border-secondary" placeholder="Max Price (₹)">
+                    </div>
+
+                    <!-- Amenities list -->
+                    <h6 class="text-gold mt-4 mb-2 small text-uppercase fw-bold">Amenities</h6>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="checkbox" name="ac" value="true" id="filter-ac">
+                        <label class="form-check-label text-muted small" for="filter-ac">Air Conditioning</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="checkbox" name="wifi" value="true" id="filter-wifi">
+                        <label class="form-check-label text-muted small" for="filter-wifi">Complimentary WiFi</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="checkbox" name="parking" value="true" id="filter-parking">
+                        <label class="form-check-label text-muted small" for="filter-parking">Complimentary Parking</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="checkbox" name="breakfast" value="true" id="filter-breakfast">
+                        <label class="form-check-label text-muted small" for="filter-breakfast">Breakfast Included</label>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Rooms Grid Area -->
+        <div class="col-lg-9">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <span class="text-muted"><strong id="total-rooms-count">12</strong> Rooms Found</span>
+                <select id="sort-rooms-select" class="form-select bg-transparent border-secondary w-auto">
+                    <option value="name">Sort by: Name</option>
+                    <option value="price_low">Price: Low to High</option>
+                    <option value="price_high">Price: High to Low</option>
+                    <option value="rating">Rating: Highest</option>
+                </select>
+            </div>
+
+            <!-- Dynamic Room listing container -->
+            <div class="row g-4" id="rooms-listing-container">
+                {% include 'includes/room_cards.html' %}
+            </div>
+
+            <!-- Pagination Wrapper -->
+            <div class="mt-5 d-flex justify-content-center" id="pagination-container">
+                {% include 'includes/pagination.html' with page_obj=rooms %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

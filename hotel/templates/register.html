@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="py-5 bg-dark text-white border-bottom border-gold">
+    <div class="container text-center py-4">
+        <h1 class="font-luxury display-4 text-gold">Create Account</h1>
+        <p class="lead">Sign up to get 20% off on your first booking stay.</p>
+    </div>
+</div>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="glass-panel p-5 border border-gold shadow-lg">
+                <h3 class="font-luxury text-center text-gold mb-4">Registration</h3>
+                <form id="ajax-register-form" method="POST">
+                    {% csrf_token %}
+                    <div class="row g-3 mb-3">
+                        <div class="col">
+                            <label class="form-label text-muted small">First Name</label>
+                            {{ form.first_name }}
+                        </div>
+                        <div class="col">
+                            <label class="form-label text-muted small">Last Name</label>
+                            {{ form.last_name }}
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-muted small">Username</label>
+                        {{ form.username }}
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-muted small">Email</label>
+                        {{ form.email }}
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-muted small">Phone Number</label>
+                        {{ form.phone }}
+                    </div>
+                    <div class="row g-3 mb-4">
+                        <div class="col">
+                            <label class="form-label text-muted small">Password</label>
+                            {{ form.password1 }}
+                        </div>
+                        <div class="col">
+                            <label class="form-label text-muted small">Confirm</label>
+                            {{ form.password2 }}
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-gold w-100 py-3"><i class="bi bi-person-plus me-2"></i>Register Account</button>
+                </form>
+                <div class="text-center mt-4">
+                    <p class="text-muted small">Already have an account? <a href="{% url 'login' %}" class="text-gold text-decoration-none fw-bold">Sign in here</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

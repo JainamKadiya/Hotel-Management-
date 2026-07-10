@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="py-5 bg-dark text-white border-bottom border-gold">
+    <div class="container text-center py-4">
+        <h1 class="font-luxury display-4 text-gold">The Grand Restaurant</h1>
+        <p class="lead">Fine multi-cuisine dining experience in Ahmedabad.</p>
+    </div>
+</div>
+
+<div class="container py-5">
+    <!-- Popular Items Section -->
+    {% if popular_items %}
+    <div class="text-center mb-5" data-aos="fade-up">
+        <h6 class="text-gold text-uppercase fw-bold tracking-widest">Chef's Picks</h6>
+        <h2 class="font-luxury">Popular Menu Items</h2>
+    </div>
+    <div class="row g-4 mb-5">
+        {% for item in popular_items %}
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="{{ forloop.counter0|add:1 }}00">
+                <div class="card room-card h-100">
+                    <div class="room-img-container" style="height: 220px;">
+                        <img src="{{ item.display_image_url }}" alt="{{ item.name }}">
+                        <div class="price-tag">₹{{ item.price }}</div>
+                    </div>
+                    <div class="card-body p-4 d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h5 class="card-title font-luxury mb-0">{{ item.name }}</h5>
+                            <span class="badge {% if item.vegetarian %}bg-success{% else %}bg-danger{% endif %} ms-2">
+                                {% if item.vegetarian %}Veg{% else %}Non-Veg{% endif %}
+                            </span>
+                        </div>
+                        <p class="text-muted small flex-grow-1 mb-3">{{ item.description }}</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="text-muted small"><i class="bi bi-clock me-1"></i>{{ item.preparation_time }} mins</span>
+                            <a href="{% url 'customer_dashboard' %}" class="btn btn-gold btn-sm rounded-pill">
+                                <i class="bi bi-cart-plus me-1"></i>Order Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+    <hr class="my-5 border-gold opacity-25">
+    {% endif %}
+
+    <!-- Full Menu by Category -->
+    <div class="text-center mb-5" data-aos="fade-up">
+        <h6 class="text-gold text-uppercase fw-bold tracking-widest">Full Menu</h6>
+        <h2 class="font-luxury">Explore Our Cuisine</h2>
+    </div>
+    <div class="row g-4">
+        {% for category_code, category_name in categories %}
+            {% with has_items=False %}
+            {% for item in menu_items %}
+                {% if item.category == category_code %}
+                    {% if forloop.first %}
+                        </div><!-- close previous if needed -->
+                        <div class="col-12 mt-4" data-aos="fade-up">
+                            <h3 class="font-luxury text-gold border-bottom border-gold pb-2 mb-4"><i class="bi bi-fire me-2"></i>{{ category_name }}</h3>
+                            <div class="row g-4">
+                    {% endif %}
+                            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                                <div class="card room-card h-100">
+                                    <div class="room-img-container" style="height: 200px;">
+                                        <img src="{{ item.display_image_url }}" alt="{{ item.name }}">
+                                    </div>
+                                    <div class="card-body p-4 d-flex flex-column">
+                                        <div class="d-flex justify-content-between mb-2">
+                                            <h5 class="card-title font-luxury mb-0">{{ item.name }}</h5>
+                                            <span class="text-gold fw-bold">₹{{ item.price }}</span>
+                                        </div>
+                                        <p class="text-muted small flex-grow-1 mb-3">{{ item.description }}</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="badge {% if item.vegetarian %}bg-success{% else %}bg-danger{% endif %}">
+                                                {% if item.vegetarian %}Veg{% else %}Non-Veg{% endif %}
+                                            </span>
+                                            <a href="{% url 'customer_dashboard' %}" class="btn btn-outline-gold btn-sm rounded-pill">
+                                                <i class="bi bi-cart-plus me-1"></i>Order
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                    {% if forloop.last %}
+                            </div>
+                        </div>
+                    {% endif %}
+                {% endif %}
+            {% endfor %}
+            {% endwith %}
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

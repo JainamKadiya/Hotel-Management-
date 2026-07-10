@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="py-5 bg-dark text-white border-bottom border-gold">
+    <div class="container py-3">
+        <h1 class="font-luxury text-gold mb-1">My Bookings</h1>
+        <p class="lead mb-0 text-muted">View your active and past hotel reservations.</p>
+    </div>
+</div>
+
+<div class="container py-5">
+    <div class="row g-4">
+        <!-- Dashboard Sidebar Links -->
+        <div class="col-lg-3">
+            <div class="glass-panel p-4 sticky-top" style="top: 100px; z-index: 10;">
+                <h5 class="font-luxury text-gold mb-4 border-bottom pb-2">Quick Navigation</h5>
+                <ul class="nav flex-column gap-2">
+                    <li class="nav-item">
+                        <a href="{% url 'customer_dashboard' %}" class="nav-link text-muted"><i class="bi bi-speedometer2 me-2"></i>Overview</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{% url 'customer_bookings' %}" class="nav-link text-gold fw-bold"><i class="bi bi-calendar-check me-2"></i>My Bookings</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{% url 'customer_profile' %}" class="nav-link text-muted"><i class="bi bi-person me-2"></i>My Profile</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{% url 'customer_wishlist' %}" class="nav-link text-muted"><i class="bi bi-heart me-2"></i>Wishlist</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{% url 'customer_notifications' %}" class="nav-link text-muted"><i class="bi bi-bell me-2"></i>Notifications</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Bookings List -->
+        <div class="col-lg-9">
+            <div class="glass-panel p-4">
+                <h4 class="font-luxury text-gold mb-4 border-bottom pb-2">Booking History</h4>
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead>
+                            <tr class="text-gold">
+                                <th>Booking ID</th>
+                                <th>Room Name</th>
+                                <th>Check In</th>
+                                <th>Check Out</th>
+                                <th>Grand Total</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for booking in bookings %}
+                                <tr>
+                                    <td><strong>{{ booking.booking_id }}</strong></td>
+                                    <td>{{ booking.room.name }}</td>
+                                    <td>{{ booking.check_in }}</td>
+                                    <td>{{ booking.check_out }}</td>
+                                    <td>₹{{ booking.grand_total|floatformat:0 }}</td>
+                                    <td>
+                                        <span class="badge bg-{{ booking.status_badge }}">{{ booking.get_status_display }}</span>
+                                    </td>
+                                    <td>
+                                        <a href="{% url 'customer_booking_detail' booking.booking_id %}" class="btn btn-sm btn-outline-gold rounded-pill">View</a>
+                                    </td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td colspan="7" class="text-center py-4 text-muted">You have no bookings yet.</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

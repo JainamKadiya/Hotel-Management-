@@ -1,0 +1,91 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Exotic Admin Control{% endblock %}</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css" rel="stylesheet">
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    
+    <!-- Admin Styling -->
+    <link rel="stylesheet" href="{% static 'css/admin.css' %}">
+    
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="admin-body">
+
+    <!-- Admin Sidebar Navigation -->
+    <aside class="admin-sidebar">
+        <div class="sidebar-brand">
+            <i class="bi bi-gem text-gold me-2"></i>Exotic Admin
+        </div>
+        <ul class="nav flex-column">
+            <li class="nav-item">
+                <a href="{% url 'admin_dashboard' %}" class="nav-link"><i class="bi bi-speedometer2"></i>Dashboard</a>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'admin_rooms' %}" class="nav-link"><i class="bi bi-building-gear"></i>Manage Rooms</a>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'admin_bookings' %}" class="nav-link"><i class="bi bi-calendar-check"></i>Manage Bookings</a>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'admin_customers' %}" class="nav-link"><i class="bi bi-people"></i>Manage Customers</a>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'admin_staff' %}" class="nav-link"><i class="bi bi-person-badge"></i>Manage Staff</a>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'admin_gallery' %}" class="nav-link"><i class="bi bi-images"></i>Manage Gallery</a>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'admin_restaurant' %}" class="nav-link"><i class="bi bi-egg-fried"></i>Restaurant Menu</a>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'admin_reviews' %}" class="nav-link"><i class="bi bi-star"></i>Moderate Reviews</a>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'admin_payments' %}" class="nav-link"><i class="bi bi-wallet2"></i>Payments Log</a>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'admin_contacts' %}" class="nav-link"><i class="bi bi-envelope"></i>Messages</a>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'admin_offers' %}" class="nav-link"><i class="bi bi-percent"></i>Manage Offers</a>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'admin_reports' %}" class="nav-link"><i class="bi bi-graph-up-arrow"></i>Reports</a>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'admin_settings' %}" class="nav-link"><i class="bi bi-sliders"></i>Website Settings</a>
+            </li>
+            <li class="nav-item mt-4">
+                <a href="{% url 'home' %}" class="nav-link text-gold border-top pt-3" target="_blank"><i class="bi bi-arrow-left-circle"></i>View Live Website</a>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'logout' %}" class="nav-link text-danger"><i class="bi bi-box-arrow-right"></i>Log Out</a>
+            </li>
+        </ul>
+    </aside>
+
+    <!-- Main Content Panel Wrapper -->
+    <main class="admin-main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Bootstrap Bundle JS with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Global Helper Script for Admin -->
+    <script src="{% static 'js/main.js' %}"></script>
+    <script src="{% static 'js/admin.js' %}"></script>
+    
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

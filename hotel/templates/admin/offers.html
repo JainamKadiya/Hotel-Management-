@@ -1,0 +1,50 @@
+{% extends 'admin_base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-5 flex-wrap gap-3">
+    <div>
+        <h1 class="font-luxury mb-1 text-dark">Promo Codes & Offers</h1>
+        <p class="text-muted mb-0">Create and manage active coupon campaigns.</p>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm p-4">
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr class="table-dark">
+                    <th>Title</th>
+                    <th>Code</th>
+                    <th>Discount</th>
+                    <th>Valid From</th>
+                    <th>Valid Until</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for offer in offers %}
+                    <tr>
+                        <td><strong>{{ offer.title }}</strong></td>
+                        <td class="text-uppercase">{{ offer.code }}</td>
+                        <td>
+                            {% if offer.discount_type == 'percentage' %}{{ offer.discount_value }}%{% else %}₹{{ offer.discount_value }}{% endif %}
+                        </td>
+                        <td>{{ offer.valid_from|date:"d M Y" }}</td>
+                        <td>{{ offer.valid_until|date:"d M Y" }}</td>
+                        <td>
+                            <span class="badge {% if offer.is_valid %}bg-success{% else %}bg-danger{% endif %}">
+                                {% if offer.is_valid %}Valid{% else %}Expired/Inactive{% endif %}
+                            </span>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-center py-4 text-muted">No coupons configured.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

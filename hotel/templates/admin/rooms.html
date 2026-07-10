@@ -1,0 +1,105 @@
+{% extends 'admin_base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-5 flex-wrap gap-3">
+    <div>
+        <h1 class="font-luxury mb-1 text-dark">Manage Rooms</h1>
+        <p class="text-muted mb-0">Create, edit, and update active accommodation spaces.</p>
+    </div>
+    <button class="btn btn-gold" data-bs-toggle="modal" data-bs-target="#createRoomModal">
+        <i class="bi bi-plus-circle me-2"></i>Add New Room
+    </button>
+</div>
+
+<!-- Rooms Table List -->
+<div class="card border-0 shadow-sm p-4">
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr class="table-dark">
+                    <th>Room #</th>
+                    <th>Name</th>
+                    <th>Category</th>
+                    <th>Rate/Night</th>
+                    <th>Capacity</th>
+                    <th>Floor</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for r in rooms %}
+                    <tr>
+                        <td><strong>{{ r.room_number }}</strong></td>
+                        <td>{{ r.name }}</td>
+                        <td>{{ r.category.name }}</td>
+                        <td>₹{{ r.price|floatformat:0 }}</td>
+                        <td>{{ r.capacity_adults }} Adults, {{ r.capacity_children }} Child</td>
+                        <td>{{ r.floor }}</td>
+                        <td>
+                            <span class="badge {% if r.status == 'available' %}bg-success{% else %}bg-warning{% endif %}">
+                                {{ r.get_status_display }}
+                            </span>
+                        </td>
+                        <td>
+                            <button class="btn btn-sm btn-outline-primary" onclick="alert('Room editing is managed via Admin Panel Settings.')">Edit</button>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Create Room Modal Form -->
+<div class="modal fade" id="createRoomModal" tabindex="-1" aria-labelledby="createRoomModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header bg-dark text-white">
+                <h5 class="modal-title font-luxury text-gold" id="createRoomModalLabel">Add New Room</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4">
+                <form id="create-room-form" method="POST" action="{% url 'admin_rooms' %}">
+                    {% csrf_token %}
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Room Number</label>
+                            {{ form.room_number }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Name</label>
+                            {{ form.name }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Category</label>
+                            {{ form.category }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Price</label>
+                            {{ form.price }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Capacity (Adults)</label>
+                            {{ form.capacity_adults }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Floor</label>
+                            {{ form.floor }}
+                        </div>
+                        <div class="col-md-12">
+                            <label class="form-label">Description</label>
+                            {{ form.description }}
+                        </div>
+                    </div>
+                    <div class="mt-4 text-end">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-gold">Create Room</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

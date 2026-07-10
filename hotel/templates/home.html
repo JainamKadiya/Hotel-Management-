@@ -1,0 +1,175 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- 1. Full Screen Hero Slider -->
+<div class="hero-slider-container">
+    <div class="hero-slide active" style="background-image: url('https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=1600');">
+        <div class="hero-overlay"></div>
+        <div class="hero-content-wrapper">
+            <h5 class="hero-subtitle">Welcome to Luxury</h5>
+            <h1 class="hero-title font-luxury">Experience The Pure Elegance</h1>
+            <a href="{% url 'rooms_list' %}" class="btn btn-gold btn-lg">Discover Rooms</a>
+        </div>
+    </div>
+    <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1600');">
+        <div class="hero-overlay"></div>
+        <div class="hero-content-wrapper">
+            <h5 class="hero-subtitle">5-Star Services</h5>
+            <h1 class="hero-title font-luxury">Your Gateway to Paradise</h1>
+            <a href="{% url 'rooms_list' %}" class="btn btn-gold btn-lg">Book Stay Now</a>
+        </div>
+    </div>
+</div>
+
+<!-- 2. Search Room Form Bar -->
+<div class="container search-container" data-aos="fade-up" data-aos-delay="200">
+    <div class="glass-panel p-4 shadow-lg border border-gold">
+        <form action="{% url 'rooms_list' %}" method="GET" class="row g-3 align-items-end">
+            <div class="col-md-3">
+                <label class="form-label text-gold fw-bold"><i class="bi bi-calendar-check me-2"></i>Check In</label>
+                <input type="date" name="check_in" class="form-control bg-transparent text-dark border-secondary" required>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label text-gold fw-bold"><i class="bi bi-calendar-x me-2"></i>Check Out</label>
+                <input type="date" name="check_out" class="form-control bg-transparent text-dark border-secondary" required>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label text-gold fw-bold"><i class="bi bi-people me-2"></i>Guests</label>
+                <select name="guests" class="form-select bg-transparent text-dark border-secondary">
+                    <option value="1">1 Guest</option>
+                    <option value="2" selected>2 Guests</option>
+                    <option value="3">3 Guests</option>
+                    <option value="4">4 Guests</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <button type="submit" class="btn btn-gold w-100 py-3"><i class="bi bi-search me-2"></i>Check Availability</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- 3. About Hotel Exotic -->
+<section class="py-5 mt-5" data-aos="fade-up">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6" data-aos="fade-right" data-aos-delay="100">
+                <h6 class="text-gold text-uppercase tracking-widest fw-bold">About Hotel Exotic</h6>
+                <h2 class="font-luxury display-5 mb-4">{{ site_settings.site_name }}</h2>
+                <p class="lead">Anar complex, Darpan Cir, beside avron hospital, near naranpura, Rangupavan Society, Sardar Patel Colony, Sundar Nagar, Naranpura, Ahmedabad, Gujarat 380009</p>
+                <p class="text-muted">A perfect blend of luxury, comfort, and premium hospitality in Naranpura, Ahmedabad. Rated <strong>4.6/5</strong> stars based on 125 verified Google reviews.</p>
+                
+                <div class="row g-3 py-3">
+                    <div class="col-6">
+                        <div class="d-flex align-items-center gap-2">
+                            <i class="bi bi-clock-history text-gold fs-4"></i>
+                            <div>
+                                <small class="text-muted d-block">Check-in Time</small>
+                                <strong>{{ site_settings.check_in_time|time:"g:i A" }}</strong>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="d-flex align-items-center gap-2">
+                            <i class="bi bi-clock-fill text-gold fs-4"></i>
+                            <div>
+                                <small class="text-muted d-block">Check-out Time</small>
+                                <strong>{{ site_settings.check_out_time|time:"g:i A" }}</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6" data-aos="fade-left" data-aos-delay="200">
+                <img src="https://images.unsplash.com/photo-1582719478250-c89cae4db85b?w=800" class="img-fluid rounded-3 shadow-lg border border-gold" alt="Hotel Lobby">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 4. Featured Rooms Section -->
+<section class="py-5 bg-light-adjust" data-aos="fade-up">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h6 class="text-gold text-uppercase tracking-widest fw-bold">Luxury Rooms</h6>
+            <h2 class="font-luxury display-6">Our Featured Suites</h2>
+        </div>
+        <div class="row g-4">
+            {% for room in featured_rooms %}
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="{{ forloop.counter0|add:1 }}00">
+                    <div class="card room-card">
+                        <div class="room-img-container">
+                            <img src="{{ room.main_image_url }}" alt="{{ room.name }}">
+                            <div class="price-tag">₹{{ room.price }}/night</div>
+                        </div>
+                        <div class="card-body p-4">
+                            <h4 class="card-title font-luxury">{{ room.name }}</h4>
+                            <p class="text-muted small mb-3">{{ room.short_description }}</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <a href="{% url 'room_detail' room.slug %}" class="btn btn-outline-gold btn-sm rounded-pill">View Details</a>
+                                <div class="text-gold"><i class="bi bi-star-fill me-1"></i>{{ room.rating }}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="col-12 text-center text-muted">
+                    No featured rooms available. Please seed data.
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- 5. Hotel Statistics Counter -->
+<section class="py-5 bg-dark text-white border-top border-bottom border-gold" data-aos="fade-up">
+    <div class="container text-center">
+        <div class="row g-4">
+            <div class="col-md-3" data-aos="zoom-in" data-aos-delay="100">
+                <h2 class="counter-value font-luxury display-4 text-gold" data-target="150">0</h2>
+                <p class="text-muted text-uppercase tracking-widest">Luxury Rooms</p>
+            </div>
+            <div class="col-md-3" data-aos="zoom-in" data-aos-delay="200">
+                <h2 class="counter-value font-luxury display-4 text-gold" data-target="125">0</h2>
+                <p class="text-muted text-uppercase tracking-widest">Verified Google Reviews</p>
+            </div>
+            <div class="col-md-3" data-aos="zoom-in" data-aos-delay="300">
+                <h2 class="counter-value font-luxury display-4 text-gold" data-target="99">0</h2>
+                <p class="text-muted text-uppercase tracking-widest">Customer Satisfaction %</p>
+            </div>
+            <div class="col-md-3" data-aos="zoom-in" data-aos-delay="400">
+                <h2 class="counter-value font-luxury display-4 text-gold" data-target="50">0</h2>
+                <p class="text-muted text-uppercase tracking-widest">Staff Members</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 6. Google Map Section -->
+<section class="py-5" data-aos="fade-up">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h6 class="text-gold text-uppercase tracking-widest fw-bold">Location</h6>
+            <h2 class="font-luxury display-6">Find Us on Map</h2>
+        </div>
+        <div class="glass-panel overflow-hidden" style="height: 450px;" data-aos="zoom-in">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3671.2946271922336!2d72.55484507529693!3d23.058778079132287!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395e84f4d0c8a4e7%3A0x9ef04e1b66c05b97!2sAnar%20Complex%2C%20Darpan%20Cir%2C%20beside%20Avron%20Hospital%2C%20near%20Naranpura%2C%20Ahmedabad%2C%20Gujarat%20380009!5e0!3m2!1sen!2sin!4v1720000000000!5m2!1sen!2sin" 
+                width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Hero Slider Auto-rotation
+    let slides = document.querySelectorAll('.hero-slide');
+    let currentSlide = 0;
+    setInterval(() => {
+        slides[currentSlide].classList.remove('active');
+        currentSlide = (currentSlide + 1) % slides.length;
+        slides[currentSlide].classList.add('active');
+    }, 5000);
+</script>
+{% endblock %}

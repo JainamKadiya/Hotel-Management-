@@ -1,0 +1,121 @@
+/*
+=============================================================================
+HOTEL EXOTIC — ADMIN DASHBOARD PREMIUM DESIGN STYLESHEET
+=============================================================================
+*/
+
+:root {
+    --admin-sidebar-bg: #0f1c3f;
+    --admin-sidebar-color: #ffffff;
+    --admin-accent: #d4af37;
+    --admin-bg: #f3f4f6;
+    --admin-card-bg: #ffffff;
+}
+
+body.admin-body {
+    background-color: var(--admin-bg);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: #1f2937;
+}
+
+/* Sidebar Styling */
+.admin-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 260px;
+    background-color: var(--admin-sidebar-bg);
+    color: var(--admin-sidebar-color);
+    padding: 20px 0;
+    z-index: 100;
+    transition: all 0.3s ease;
+    border-right: 2px solid var(--admin-accent);
+}
+
+.admin-sidebar .sidebar-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    text-align: center;
+    padding: 10px 20px;
+    margin-bottom: 30px;
+    letter-spacing: 1px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.admin-sidebar .nav-link {
+    color: rgba(255,255,255,0.75);
+    padding: 12px 25px;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    border-left: 4px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.admin-sidebar .nav-link i {
+    margin-right: 12px;
+    font-size: 1.1rem;
+}
+
+.admin-sidebar .nav-link:hover,
+.admin-sidebar .nav-link.active {
+    color: var(--admin-accent);
+    background-color: rgba(255,255,255,0.05);
+    border-left-color: var(--admin-accent);
+}
+
+/* Main Content Layout */
+.admin-main-content {
+    margin-left: 260px;
+    padding: 40px;
+    min-height: 100vh;
+}
+
+/* Metrics Cards */
+.admin-card-metric {
+    background-color: var(--admin-card-bg);
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    border: 1px solid rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+}
+
+.admin-card-metric:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.admin-card-metric .metric-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    background-color: rgba(212, 175, 55, 0.1);
+    color: var(--admin-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+/* Data Tables */
+.admin-table {
+    background-color: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+}
+
+.admin-table th {
+    background-color: var(--admin-sidebar-bg);
+    color: #ffffff;
+    font-weight: 600;
+    padding: 15px 20px;
+}
+
+.admin-table td {
+    padding: 15px 20px;
+    vertical-align: middle;
+}

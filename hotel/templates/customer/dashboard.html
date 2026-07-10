@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="py-5 bg-dark text-white border-bottom border-gold">
+    <div class="container py-3">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <div>
+                <h1 class="font-luxury text-gold mb-1">Welcome, {{ user.first_name|default:user.username }}</h1>
+                <p class="lead mb-0 text-muted">Manage your premium reservations and profile details.</p>
+            </div>
+            <a href="{% url 'rooms_list' %}" class="btn btn-gold"><i class="bi bi-plus-circle me-2"></i>Book New Stay</a>
+        </div>
+    </div>
+</div>
+
+<div class="container py-5">
+    <div class="row g-4">
+        <!-- Dashboard Sidebar Links -->
+        <div class="col-lg-3">
+            <div class="glass-panel p-4 sticky-top" style="top: 100px; z-index: 10;">
+                <h5 class="font-luxury text-gold mb-4 border-bottom pb-2">Quick Navigation</h5>
+                <ul class="nav flex-column gap-2">
+                    <li class="nav-item">
+                        <a href="{% url 'customer_dashboard' %}" class="nav-link text-gold fw-bold"><i class="bi bi-speedometer2 me-2"></i>Overview</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{% url 'customer_bookings' %}" class="nav-link text-muted"><i class="bi bi-calendar-check me-2"></i>My Bookings</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{% url 'customer_profile' %}" class="nav-link text-muted"><i class="bi bi-person me-2"></i>My Profile</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{% url 'customer_wishlist' %}" class="nav-link text-muted"><i class="bi bi-heart me-2"></i>Wishlist</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{% url 'customer_notifications' %}" class="nav-link text-muted"><i class="bi bi-bell me-2"></i>Notifications</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Dashboard Content Area -->
+        <div class="col-lg-9">
+            <!-- Metrics Summary Cards -->
+            <div class="row g-4 mb-5">
+                <div class="col-md-4">
+                    <div class="glass-panel p-4 text-center">
+                        <i class="bi bi-calendar-check text-gold fs-2 mb-2 d-block"></i>
+                        <span class="text-muted small text-uppercase">Total Bookings</span>
+                        <h3 class="font-luxury text-gold mt-2 mb-0">{{ total_bookings }}</h3>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="glass-panel p-4 text-center">
+                        <i class="bi bi-currency-rupee text-gold fs-2 mb-2 d-block"></i>
+                        <span class="text-muted small text-uppercase">Total Spent</span>
+                        <h3 class="font-luxury text-gold mt-2 mb-0">₹{{ total_spent|floatformat:0 }}</h3>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="glass-panel p-4 text-center">
+                        <i class="bi bi-heart text-gold fs-2 mb-2 d-block"></i>
+                        <span class="text-muted small text-uppercase">Saved Rooms</span>
+                        <h3 class="font-luxury text-gold mt-2 mb-0">{{ wishlist_count }}</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Bookings Table -->
+            <div class="glass-panel p-4 mb-4">
+                <h4 class="font-luxury text-gold mb-4 border-bottom pb-2">Recent Bookings</h4>
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead>
+                            <tr class="text-gold">
+                                <th>Booking ID</th>
+                                <th>Room</th>
+                                <th>Check In</th>
+                                <th>Check Out</th>
+                                <th>Total Price</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for booking in recent_bookings %}
+                                <tr>
+                                    <td><strong>{{ booking.booking_id }}</strong></td>
+                                    <td>{{ booking.room.name }}</td>
+                                    <td>{{ booking.check_in }}</td>
+                                    <td>{{ booking.check_out }}</td>
+                                    <td>₹{{ booking.grand_total|floatformat:0 }}</td>
+                                    <td>
+                                        <span class="badge bg-{{ booking.status_badge }}">{{ booking.get_status_display }}</span>
+                                    </td>
+                                    <td>
+                                        <a href="{% url 'customer_booking_detail' booking.booking_id %}" class="btn btn-sm btn-outline-gold rounded-pill">Details</a>
+                                    </td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td colspan="7" class="text-center py-4 text-muted">No reservations found.</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

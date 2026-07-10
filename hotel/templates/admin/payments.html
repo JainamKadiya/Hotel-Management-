@@ -1,0 +1,48 @@
+{% extends 'admin_base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-5 flex-wrap gap-3">
+    <div>
+        <h1 class="font-luxury mb-1 text-dark">Payments Log</h1>
+        <p class="text-muted mb-0">View all transaction history.</p>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm p-4">
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr class="table-dark">
+                    <th>Transaction ID</th>
+                    <th>Booking ID</th>
+                    <th>Amount</th>
+                    <th>Method</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in payments %}
+                    <tr>
+                        <td><strong>{{ p.payment_id }}</strong></td>
+                        <td>{{ p.booking.booking_id }}</td>
+                        <td>₹{{ p.amount }}</td>
+                        <td>{{ p.get_method_display }}</td>
+                        <td>
+                            <span class="badge {% if p.status == 'completed' %}bg-success{% else %}bg-warning{% endif %}">
+                                {{ p.get_status_display }}
+                            </span>
+                        </td>
+                        <td>{{ p.created_at|date:"d M Y" }}</td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-center py-4 text-muted">No payments processed.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="py-5 bg-dark text-white border-bottom border-gold">
+    <div class="container text-center py-4">
+        <h1 class="font-luxury display-4 text-gold">Access Portal</h1>
+        <p class="lead">Log in to manage bookings and request room service.</p>
+    </div>
+</div>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="glass-panel p-5 border border-gold shadow-lg">
+                <h3 class="font-luxury text-center text-gold mb-4">Login</h3>
+                <form id="ajax-login-form" method="POST">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label text-muted small">Username</label>
+                        {{ form.username }}
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label text-muted small">Password</label>
+                        {{ form.password }}
+                    </div>
+                    <button type="submit" class="btn btn-gold w-100 py-3"><i class="bi bi-box-arrow-in-right me-2"></i>Sign In</button>
+                </form>
+                <div class="text-center mt-4">
+                    <p class="text-muted small">Don't have an account? <a href="{% url 'register' %}" class="text-gold text-decoration-none fw-bold">Register here</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

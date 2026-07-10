@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="py-5 bg-dark text-white border-bottom border-gold">
+    <div class="container text-center py-4">
+        <h1 class="font-luxury display-4 text-gold">Contact Us</h1>
+        <p class="lead">We're here to assist you with reservations and inquiries.</p>
+    </div>
+</div>
+
+<div class="container py-5">
+    <div class="row g-5">
+        <!-- Contact Details Sidebar -->
+        <div class="col-lg-5">
+            <h3 class="font-luxury text-gold mb-4">Get In Touch</h3>
+            <p class="text-muted">Reach out to us directly or visit our office. Our desk staff is available 24/7.</p>
+            
+            <div class="d-flex align-items-start gap-3 mb-4 mt-4">
+                <i class="bi bi-geo-alt-fill text-gold fs-3"></i>
+                <div>
+                    <h5 class="font-luxury">Hotel Address</h5>
+                    <p class="text-muted mb-0">Anar complex, Darpan Cir, beside avron hospital, near naranpura, Rangupavan Society, Sardar Patel Colony, Sundar Nagar, Naranpura, Ahmedabad, Gujarat 380009</p>
+                </div>
+            </div>
+            
+            <div class="d-flex align-items-start gap-3 mb-4">
+                <i class="bi bi-telephone-fill text-gold fs-3"></i>
+                <div>
+                    <h5 class="font-luxury">Phone / Contact</h5>
+                    <p class="text-muted mb-0">098981 56030</p>
+                </div>
+            </div>
+
+            <div class="d-flex align-items-start gap-3 mb-4">
+                <i class="bi bi-envelope-fill text-gold fs-3"></i>
+                <div>
+                    <h5 class="font-luxury">Email Support</h5>
+                    <p class="text-muted mb-0">contact@exotichotel.com</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- AJAX Contact Form -->
+        <div class="col-lg-7">
+            <div class="glass-panel p-5 border border-gold shadow-lg">
+                <h3 class="font-luxury text-gold mb-4">Send Us a Message</h3>
+                <form id="contact-form" method="POST">
+                    {% csrf_token %}
+                    <div class="row g-3 mb-3">
+                        <div class="col">
+                            <label class="form-label text-muted small">Name</label>
+                            {{ form.name }}
+                        </div>
+                        <div class="col">
+                            <label class="form-label text-muted small">Email</label>
+                            {{ form.email }}
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-muted small">Subject</label>
+                        {{ form.subject }}
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label text-muted small">Message</label>
+                        {{ form.message }}
+                    </div>
+                    <button type="submit" class="btn btn-gold w-100 py-3"><i class="bi bi-send me-2"></i>Send Message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

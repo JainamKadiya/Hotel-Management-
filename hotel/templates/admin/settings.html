@@ -1,0 +1,50 @@
+{% extends 'admin_base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-5 flex-wrap gap-3">
+    <div>
+        <h1 class="font-luxury mb-1 text-dark">Website Settings</h1>
+        <p class="text-muted mb-0">Configure branding, contact information, and default check-in/out policies.</p>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm p-5">
+    <form method="POST" enctype="multipart/form-data" action="{% url 'admin_settings' %}">
+        {% csrf_token %}
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">Hotel Site Name</label>
+                {{ form.site_name }}
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Hotel Tagline</label>
+                {{ form.tagline }}
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Contact Phone</label>
+                {{ form.phone }}
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Contact Email</label>
+                {{ form.email }}
+            </div>
+            <div class="col-md-12">
+                <label class="form-label">Full Address Coordinates</label>
+                {{ form.address }}
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Check-In Time</label>
+                {{ form.check_in_time }}
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Check-Out Time</label>
+                {{ form.check_out_time }}
+            </div>
+        </div>
+        <div class="mt-4 text-end">
+            <button type="submit" class="btn btn-gold px-5 py-3">Save Settings</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

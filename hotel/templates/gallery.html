@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="py-5 bg-dark text-white border-bottom border-gold">
+    <div class="container text-center py-4">
+        <h1 class="font-luxury display-4 text-gold">Hotel Photo Gallery</h1>
+        <p class="lead">Take a visual tour around Exotic's premium luxury facilities.</p>
+    </div>
+</div>
+
+<div class="container py-5">
+    <!-- Category Filter list -->
+    <div class="d-flex flex-wrap justify-content-center gap-3 mb-5">
+        <a href="{% url 'gallery' %}" class="btn {% if not current_category %}btn-gold{% else %}btn-outline-gold{% endif %} rounded-pill">All Photos</a>
+        {% for cat_code, cat_name in categories %}
+            <a href="{% url 'gallery' %}?category={{ cat_code }}" class="btn {% if current_category == cat_code %}btn-gold{% else %}btn-outline-gold{% endif %} rounded-pill">{{ cat_name }}</a>
+        {% endfor %}
+    </div>
+
+    <!-- Gallery Grid -->
+    <div class="row g-4" id="gallery-grid-container">
+        {% for img in images %}
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="{{ forloop.counter0|add:1 }}50">
+                <div class="card room-card h-100 overflow-hidden border-0">
+                    <div class="room-img-container" style="height: 280px;">
+                        <img src="{{ img.display_image_url }}" alt="{{ img.title }}">
+                    </div>
+                    <div class="card-body p-3 text-center bg-white dark-bg-adjust">
+                        <h5 class="font-luxury mb-1">{{ img.title }}</h5>
+                        <p class="text-gold small mb-0">{{ img.get_category_display }}</p>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <div class="col-12 text-center text-muted py-5">
+                No images available in this category.
+            </div>
+        {% endfor %}
+    </div>
+
+    <!-- Pagination -->
+    <div class="mt-5 d-flex justify-content-center">
+        {% include 'includes/pagination.html' with page_obj=images %}
+    </div>
+</div>
+{% endblock %}

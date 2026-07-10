@@ -1,0 +1,48 @@
+{% extends 'admin_base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-5 flex-wrap gap-3">
+    <div>
+        <h1 class="font-luxury mb-1 text-dark">Moderate Reviews</h1>
+        <p class="text-muted mb-0">Approve or reject guest reviews.</p>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm p-4">
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr class="table-dark">
+                    <th>Room</th>
+                    <th>Customer</th>
+                    <th>Rating</th>
+                    <th>Comment</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for r in reviews %}
+                    <tr>
+                        <td>{{ r.room.name }}</td>
+                        <td>{{ r.user.username }}</td>
+                        <td>{{ r.rating }} ★</td>
+                        <td>{{ r.comment }}</td>
+                        <td>{{ r.created_at|date:"d M Y" }}</td>
+                        <td>
+                            <span class="badge {% if r.is_approved %}bg-success{% else %}bg-danger{% endif %}">
+                                {% if r.is_approved %}Approved{% else %}Rejected{% endif %}
+                            </span>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-center py-4 text-muted">No reviews submitted yet.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

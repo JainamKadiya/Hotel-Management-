@@ -1,0 +1,114 @@
+{% extends 'admin_base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-5 flex-wrap gap-3">
+    <div>
+        <h1 class="font-luxury mb-1 text-dark">Dashboard Overview</h1>
+        <p class="text-muted mb-0">Real-time statistics and bookings report summary.</p>
+    </div>
+</div>
+
+<!-- Metrics Overview Row -->
+<div class="row g-4 mb-5">
+    <div class="col-md-3">
+        <div class="admin-card-metric d-flex align-items-center justify-content-between">
+            <div>
+                <span class="text-muted small text-uppercase">Total Rooms</span>
+                <h3 class="font-luxury mb-0 mt-1">{{ total_rooms }}</h3>
+            </div>
+            <div class="metric-icon">
+                <i class="bi bi-building"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="admin-card-metric d-flex align-items-center justify-content-between">
+            <div>
+                <span class="text-muted small text-uppercase">Total Bookings</span>
+                <h3 class="font-luxury mb-0 mt-1">{{ total_bookings }}</h3>
+            </div>
+            <div class="metric-icon">
+                <i class="bi bi-calendar-check"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="admin-card-metric d-flex align-items-center justify-content-between">
+            <div>
+                <span class="text-muted small text-uppercase">Total Customers</span>
+                <h3 class="font-luxury mb-0 mt-1">{{ total_customers }}</h3>
+            </div>
+            <div class="metric-icon">
+                <i class="bi bi-people"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="admin-card-metric d-flex align-items-center justify-content-between">
+            <div>
+                <span class="text-muted small text-uppercase">Revenue (INR)</span>
+                <h3 class="font-luxury mb-0 mt-1">₹{{ total_revenue|floatformat:0 }}</h3>
+            </div>
+            <div class="metric-icon">
+                <i class="bi bi-currency-rupee"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Charts Row -->
+<div class="row g-4 mb-5">
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm p-4 h-100">
+            <h4 class="font-luxury text-dark mb-4">Monthly Revenue Report</h4>
+            <canvas id="revenueChart" data-labels="{{ revenue_labels }}" data-values="{{ revenue_data }}"></canvas>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card border-0 shadow-sm p-4 h-100">
+            <h4 class="font-luxury text-dark mb-4">Booking Status Distribution</h4>
+            <canvas id="occupancyChart" data-status="{{ booking_status_data }}"></canvas>
+        </div>
+    </div>
+</div>
+
+<!-- Recent bookings table row -->
+<div class="card border-0 shadow-sm p-4">
+    <h4 class="font-luxury text-dark mb-4">Recent Reservation Log</h4>
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr class="table-dark">
+                    <th>Booking ID</th>
+                    <th>Customer Name</th>
+                    <th>Selected Room</th>
+                    <th>Check In</th>
+                    <th>Check Out</th>
+                    <th>Total Price</th>
+                    <th>Status Badge</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for b in recent_bookings %}
+                    <tr>
+                        <td><strong>{{ b.booking_id }}</strong></td>
+                        <td>{{ b.user.get_full_name|default:b.user.username }}</td>
+                        <td>{{ b.room.name }}</td>
+                        <td>{{ b.check_in }}</td>
+                        <td>{{ b.check_out }}</td>
+                        <td>₹{{ b.grand_total|floatformat:0 }}</td>
+                        <td>
+                            <span class="badge bg-{{ b.status_badge }}">{{ b.get_status_display }}</span>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="7" class="text-center py-4 text-muted">No reservations booked.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
